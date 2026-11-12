@@ -7,6 +7,21 @@
 [build.environment]
   NODE_VERSION = "22"
 
+# The previous domain forwards to the new one, path and all, so old links and
+# search results land on workflowsolutionsltd.com. Listed first: Netlify uses
+# the first rule that matches.
+[[redirects]]
+  from = "https://workflow-app.net/*"
+  to = "https://workflowsolutionsltd.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.workflow-app.net/*"
+  to = "https://workflowsolutionsltd.com/:splat"
+  status = 301
+  force = true
+
 # The admin is a single-page app: every /admin/... path loads its index.html.
 # Real files (its scripts and styles) are served first, as always on Netlify.
 [[redirects]]
