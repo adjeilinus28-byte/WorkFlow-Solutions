@@ -31,7 +31,7 @@ function Shell({ title, sub, children }) {
         <div className="relative py-10"><Motif /></div>
         <div className="relative max-w-[520px]">
           <p className="text-balance font-display text-[46px] font-bold leading-[1.04] tracking-[-0.02em]">Change the site. See it. Publish it.</p>
-          <p className="mt-5 text-lg leading-relaxed text-slate-300">Edit what workflow-app.net says, follow up every lead from the contact form, and publish — without touching code.</p>
+          <p className="mt-5 text-lg leading-relaxed text-slate-300">Edit what workflowsolutionsltd.com says, follow up every lead from the contact form, and publish — without touching code.</p>
         </div>
       </aside>
       <div className="flex min-h-dvh flex-col lg:min-h-0">

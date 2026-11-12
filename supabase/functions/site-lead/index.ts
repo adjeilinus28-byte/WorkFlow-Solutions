@@ -1,4 +1,4 @@
-// site-lead — receives the workflow-app.net contact form.
+// site-lead — receives the workflowsolutionsltd.com contact form.
 //
 // Public (no login): saves the message to site_leads and emails an alert.
 // Defences: only the site's own pages may post (Origin check), a hidden
@@ -49,7 +49,7 @@ async function sendAlert(lead: Record<string, string>) {
     lead.message,
     '',
     'Reply to this email to answer them, or open the leads inbox:',
-    'https://workflow-app.net/admin/leads',
+    'https://workflowsolutionsltd.com/admin/leads',
   ].filter((l, i, a) => l !== '' || a[i - 1] !== '')
   const res = await fetch('https://api.brevo.com/v3/smtp/email', {
     method: 'POST',

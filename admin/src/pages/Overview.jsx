@@ -37,7 +37,7 @@ export default function Overview() {
 
   return (
     <>
-      <PageTitle title={greeting()} sub="Here’s what’s happening on workflow-app.net.">
+      <PageTitle title={greeting()} sub="Here’s what’s happening on workflowsolutionsltd.com.">
         {can.content(role) && <LivePill />}
       </PageTitle>
       {error && <div className="mb-6"><Notice tone="error">{error}</Notice></div>}

@@ -53,7 +53,7 @@ Deno.serve(async (req) => {
   if (mode === 'invite') {
     // Back to the admin they were invited from — only ever one of the site's own addresses
     const origin = req.headers.get('origin')
-    const redirectTo = `${originAllowed(origin) ? origin : 'https://workflow-app.net'}/admin/`
+    const redirectTo = `${originAllowed(origin) ? origin : 'https://workflowsolutionsltd.com'}/admin/`
     const { data, error } = await service.auth.admin.inviteUserByEmail(email, { data: meta, redirectTo })
     if (error && !/already been registered|already registered|exists/i.test(error.message)) {
       return json(req, 400, { error: `Couldn't send the invite: ${error.message}. Try "Set a password" instead.` })

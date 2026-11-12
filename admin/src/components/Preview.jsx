@@ -84,7 +84,7 @@ export function LivePreview({ content, onExpand }) {
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden border border-slate-200 bg-slate-100">
         <div className="flex items-center gap-3 bg-slate-100 px-3 py-2" aria-hidden="true">
           <span className="flex gap-1.5"><i className="h-2.5 w-2.5 rounded-full bg-red-400" /><i className="h-2.5 w-2.5 rounded-full bg-amber" /><i className="h-2.5 w-2.5 rounded-full bg-emerald-400" /></span>
-          <span className="flex-1 truncate rounded-full bg-slate-100 px-3 py-1 text-center text-xs text-slate-600">workflow-app.net</span>
+          <span className="flex-1 truncate rounded-full bg-slate-100 px-3 py-1 text-center text-xs text-slate-600">workflowsolutionsltd.com</span>
           <ExternalLink size={14} className="text-slate-400" />
         </div>
         <div ref={stage} className="relative min-h-0 flex-1 overflow-hidden">

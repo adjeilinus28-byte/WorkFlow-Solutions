@@ -67,16 +67,16 @@ const admin = await load('site-admin')
 
 const post = (body: unknown, headers: Record<string, string> = {}) =>
   new Request('https://fn.example/x', { method: 'POST', body: JSON.stringify(body), headers: { 'content-type': 'application/json', ...headers } })
-const SITE = { origin: 'https://workflow-app.net', 'x-forwarded-for': '41.66.1.2' }
+const SITE = { origin: 'https://workflowsolutionsltd.com', 'x-forwarded-for': '41.66.1.2' }
 const FORM = { 'first-name': 'Ama', 'last-name': 'Owusu', email: 'ama@example.com', organisation: 'Obuasi Mine', 'inquiry-type': 'Book a demo', message: 'Two TSFs to monitor.' }
 
 // ── site-lead ─────────────────────────────────────────────
 
 Deno.test('site-lead answers the CORS pre-check', async () => {
   world.reset()
-  const res = await lead(new Request('https://fn.example/x', { method: 'OPTIONS', headers: { origin: 'https://workflow-app.net' } }))
+  const res = await lead(new Request('https://fn.example/x', { method: 'OPTIONS', headers: { origin: 'https://workflowsolutionsltd.com' } }))
   assertEquals(res.status, 204)
-  assertEquals(res.headers.get('access-control-allow-origin'), 'https://workflow-app.net')
+  assertEquals(res.headers.get('access-control-allow-origin'), 'https://workflowsolutionsltd.com')
 })
 
 Deno.test('site-lead refuses other websites', async () => {
@@ -111,13 +111,13 @@ Deno.test('site-lead rejects incomplete forms', async () => {
 Deno.test('site-lead saves the lead and emails an alert with reply-to', async () => {
   world.reset()
   Deno.env.set('BREVO_API_KEY', 'brevo-key')
-  const res = await lead(post(FORM, { ...SITE, referer: 'https://workflow-app.net/' }))
+  const res = await lead(post(FORM, { ...SITE, referer: 'https://workflowsolutionsltd.com/' }))
   Deno.env.delete('BREVO_API_KEY')
   assertEquals(res.status, 200)
   const [insert] = world.find('POST', `${SB}/rest/v1/site_leads`)
   assertEquals(insert.body.first_name, 'Ama')
   assertEquals(insert.body.inquiry_type, 'Book a demo')
-  assertEquals(insert.body.source, 'https://workflow-app.net/')
+  assertEquals(insert.body.source, 'https://workflowsolutionsltd.com/')
   assertMatch(insert.body.ip_hash, /^[0-9a-f]{32}$/)
   assert(!JSON.stringify(insert.body).includes('41.66.1.2'), 'the address itself is never stored')
   const [mail] = world.find('POST', 'https://api.brevo.com/v3/smtp/email')
@@ -258,7 +258,7 @@ Deno.test('site-admin invites a new person with website-only ops access', async 
 Deno.test('site-admin never sends invite links to other websites', async () => {
   world.reset(); asAdmin()
   await admin(post({ email: 'x@example.com', role: 'editor', mode: 'invite' }, { authorization: 'Bearer user', origin: 'https://evil.example' }))
-  assertEquals(world.find('POST', `${SB}/auth/v1/invite`)[0].search.get('redirect_to'), 'https://workflow-app.net/admin/')
+  assertEquals(world.find('POST', `${SB}/auth/v1/invite`)[0].search.get('redirect_to'), 'https://workflowsolutionsltd.com/admin/')
 })
 
 Deno.test('site-admin can create a login with a one-time password', async () => {

@@ -2,6 +2,9 @@
 // JSON responses with the matching CORS headers.
 
 const ALLOWED_ORIGINS = [
+  /^https:\/\/workflowsolutionsltd\.com$/,
+  /^https:\/\/www\.workflowsolutionsltd\.com$/,
+  // the previous domain, while old links are still about
   /^https:\/\/workflow-app\.net$/,
   /^https:\/\/www\.workflow-app\.net$/,
   // Netlify deploy previews and branch deploys of the site
@@ -15,7 +18,7 @@ export function originAllowed(origin: string | null): boolean {
 
 export function corsHeaders(origin: string | null): Record<string, string> {
   return {
-    'Access-Control-Allow-Origin': originAllowed(origin) ? origin! : 'https://workflow-app.net',
+    'Access-Control-Allow-Origin': originAllowed(origin) ? origin! : 'https://workflowsolutionsltd.com',
     'Access-Control-Allow-Methods': 'POST, OPTIONS',
     'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
     'Access-Control-Max-Age': '86400',
