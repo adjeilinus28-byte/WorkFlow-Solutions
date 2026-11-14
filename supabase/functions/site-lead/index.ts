@@ -7,8 +7,8 @@
 //
 // Secrets (Supabase → Edge Functions → Secrets), all optional:
 //   BREVO_API_KEY      sends the alert email; without it leads are still saved
-//   LEAD_ALERT_EMAIL   who gets the alert   (default admin@workflow-app.net)
-//   LEAD_ALERT_FROM    a verified Brevo sender (default admin@workflow-app.net)
+//   LEAD_ALERT_EMAIL   who gets the alert   (default info@workflowsolutionsltd.com)
+//   LEAD_ALERT_FROM    a verified Brevo sender (default info@workflowsolutionsltd.com)
 import { createClient } from 'npm:@supabase/supabase-js@2.45.4'
 import { env, json, originAllowed, preflight } from '../_shared/http.ts'
 
@@ -36,8 +36,8 @@ async function readFields(req: Request): Promise<Record<string, string>> {
 async function sendAlert(lead: Record<string, string>) {
   const key = env('BREVO_API_KEY')
   if (!key) return
-  const to = env('LEAD_ALERT_EMAIL', 'admin@workflow-app.net')
-  const from = env('LEAD_ALERT_FROM', 'admin@workflow-app.net')
+  const to = env('LEAD_ALERT_EMAIL', 'info@workflowsolutionsltd.com')
+  const from = env('LEAD_ALERT_FROM', 'info@workflowsolutionsltd.com')
   const name = `${lead.first_name} ${lead.last_name}`
   const lines = [
     `${name} sent a message from the website.`,

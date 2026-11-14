@@ -92,7 +92,7 @@ export function dayLabel(ts) {
   return LONG_DAY.format(d)
 }
 
-// "Kwame Mensah" → "KM", "ama@workflow-app.net" → "AM"
+// "Kwame Mensah" → "KM", "ama@workflowsolutionsltd.com" → "AM"
 export function initials(name) {
   const s = String(name || '').split('@')[0]
   const parts = s.split(/[\s._-]+/).filter(Boolean)

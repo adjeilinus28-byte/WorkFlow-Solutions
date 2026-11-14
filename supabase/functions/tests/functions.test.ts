@@ -122,7 +122,7 @@ Deno.test('site-lead saves the lead and emails an alert with reply-to', async ()
   assert(!JSON.stringify(insert.body).includes('41.66.1.2'), 'the address itself is never stored')
   const [mail] = world.find('POST', 'https://api.brevo.com/v3/smtp/email')
   assertEquals(mail.body.replyTo.email, 'ama@example.com')
-  assertEquals(mail.body.to[0].email, 'admin@workflow-app.net')
+  assertEquals(mail.body.to[0].email, 'info@workflowsolutionsltd.com')
   assertMatch(mail.body.subject, /Book a demo — Ama Owusu/)
 })
 
