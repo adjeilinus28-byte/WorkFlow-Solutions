@@ -307,7 +307,43 @@ main:focus{outline:none}
 .cta-btns{display:flex;flex-wrap:wrap;gap:14px}
 .cta-mark{display:grid;place-items:center;min-height:320px;padding:48px;background:rgba(11,17,32,.06)}
 .cta-mark svg{width:min(78%,360px);height:auto}
-@media (max-width:899px){.cta-band{grid-template-columns:1fr}.cta-mark{min-height:0;padding:32px 28px 0;place-items:start}.cta-mark svg{width:120px}}
+@media (max-width:899px){.cta-band{grid-template-columns:1fr}.cta-mark{min-height:0;padding:28px 28px 32px;place-items:start}.cta-mark svg{width:132px}}
+/* The Business Grid Systems mark on the amber card, with the signal-flow motion:
+   a pulse leaves the start tile and runs through each tile in stroke order,
+   and B, G and S land as it leaves each one. Static (letters showing) without motion. */
+.sig .sig-t0{fill:#F8FAFC}
+.sig .sig-t{fill:#0B1120}
+.sig .sig-l{fill:#3A4A66}
+.sig .sig-e{stroke:#0B1120;stroke-width:2.8;stroke-linecap:round;fill:none}
+.sig .sig-p{fill:#0B1120;stroke:#F59E0B;stroke-width:1.6}
+.sig .sig-t0,.sig .sig-l,.sig .sig-p{transform-box:fill-box;transform-origin:center}
+.motion .sig .sig-t0{animation:sig-kick 4.8s infinite}
+.motion .sig .sig-t1{animation:sig-t1 4.8s infinite}
+.motion .sig .sig-t2{animation:sig-t2 4.8s infinite}
+.motion .sig .sig-t3{animation:sig-t3 4.8s infinite}
+.motion .sig .sig-l1{animation:sig-l1 4.8s infinite}
+.motion .sig .sig-l2{animation:sig-l2 4.8s infinite}
+.motion .sig .sig-l3{animation:sig-l3 4.8s infinite}
+.motion .sig .sig-e1{animation:sig-e1 4.8s infinite}
+.motion .sig .sig-e2{animation:sig-e2 4.8s infinite}
+.motion .sig .sig-e3{animation:sig-e3 4.8s infinite}
+.motion .sig .sig-p1{animation:sig-p1 4.8s infinite}
+.motion .sig .sig-p2{animation:sig-p2 4.8s infinite}
+.motion .sig .sig-p3{animation:sig-p3 4.8s infinite}
+@keyframes sig-kick{0%,6%{transform:scale(1)}9%{transform:scale(.9)}14%,100%{transform:scale(1)}}
+@keyframes sig-t1{0%,12%{fill:#0B1120}16%,18%{fill:#F8FAFC}25%,100%{fill:#0B1120}}
+@keyframes sig-t2{0%,24%{fill:#0B1120}28%,30%{fill:#F8FAFC}37%,100%{fill:#0B1120}}
+@keyframes sig-t3{0%,36%{fill:#0B1120}40%,42%{fill:#F8FAFC}49%,100%{fill:#0B1120}}
+@keyframes sig-l1{0%,22%{opacity:0;transform:scale(.6)}28%{opacity:1;transform:scale(1.08)}31%,88%{opacity:1;transform:scale(1)}95%,100%{opacity:0;transform:scale(1)}}
+@keyframes sig-l2{0%,34%{opacity:0;transform:scale(.6)}40%{opacity:1;transform:scale(1.08)}43%,88%{opacity:1;transform:scale(1)}95%,100%{opacity:0;transform:scale(1)}}
+@keyframes sig-l3{0%,46%{opacity:0;transform:scale(.6)}52%{opacity:1;transform:scale(1.08)}55%,88%{opacity:1;transform:scale(1)}95%,100%{opacity:0;transform:scale(1)}}
+@keyframes sig-e1{0%,9%{stroke:#0B1120}12%{stroke:#F8FAFC}18%,100%{stroke:#0B1120}}
+@keyframes sig-e2{0%,21%{stroke:#0B1120}24%{stroke:#F8FAFC}30%,100%{stroke:#0B1120}}
+@keyframes sig-e3{0%,33%{stroke:#0B1120}36%{stroke:#F8FAFC}42%,100%{stroke:#0B1120}}
+@keyframes sig-p1{0%,9%{transform:scale(1)}12%{transform:scale(1.6)}18%,100%{transform:scale(1)}}
+@keyframes sig-p2{0%,21%{transform:scale(1)}24%{transform:scale(1.6)}30%,100%{transform:scale(1)}}
+@keyframes sig-p3{0%,33%{transform:scale(1)}36%{transform:scale(1.6)}42%,100%{transform:scale(1)}}
+
 
 /* Video (shown once a YouTube ID is set) */
 .video-frame{position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--raised)}
@@ -807,7 +843,7 @@ textarea.inp{min-height:150px;resize:vertical;line-height:1.55}
         <p>Every module open, your records imported, your people trained. If it doesn’t earn its place, you walk away with your data.</p>
         <p class="cta-btns"><a href="#contact" class="btn btn-dark">Start the free trial <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="https://wa.me/233274145249" class="btn btn-dark" target="_blank" rel="noopener noreferrer">Chat on WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
       </div>
-      <div class="cta-mark" aria-hidden="true"><svg viewBox="0 0 60 42" fill="none"><circle cx="53" cy="6.5" r="6" fill="#0B1120" fill-opacity="0.16"/><polyline points="5,11 17,36 30,21 43,36 53,6.5" fill="none" stroke="#0B1120" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="5" cy="11" r="2.8" fill="none" stroke="#0B1120" stroke-width="2"/><circle cx="30" cy="21" r="3.2" fill="none" stroke="#0B1120" stroke-width="2"/><circle cx="17" cy="36" r="5" fill="#0B1120"/><circle cx="17" cy="36" r="1.9" fill="#F59E0B"/><circle cx="43" cy="36" r="5.5" fill="#0B1120"/><circle cx="43" cy="36" r="2.1" fill="#F59E0B"/><circle cx="53" cy="6.5" r="4.4" fill="#0B1120"/><circle cx="53" cy="6.5" r="1.6" fill="#F59E0B"/></svg></div>
+      <div class="cta-mark" aria-hidden="true"><svg viewBox="12 12 76 76" class="sig"><path class="sig-t0" d="M20 14H36C37.5913 14 39.1174 14.6321 40.2426 15.7574C41.3679 16.8826 42 18.4087 42 20V39C42 40.5913 41.3679 42.1174 40.2426 43.2426C39.1174 44.3679 37.5913 45 36 45H20C18.4087 45 16.8826 44.3679 15.7574 43.2426C14.6321 42.1174 14 40.5913 14 39V20C14 18.4087 14.6321 16.8826 15.7574 15.7574C16.8826 14.6321 18.4087 14 20 14Z"/><path class="sig-t sig-t1" d="M58 14H66.5C70.6109 14 74.5533 15.633 77.4602 18.5398C80.367 21.4467 82 25.3891 82 29.5C82 31.5355 81.5991 33.551 80.8201 35.4316C80.0412 37.3121 78.8995 39.0208 77.4602 40.4602C76.0208 41.8995 74.3121 43.0412 72.4316 43.8201C70.551 44.5991 68.5355 45 66.5 45H58C56.4087 45 54.8826 44.3679 53.7574 43.2426C52.6321 42.1174 52 40.5913 52 39V20C52 18.4087 52.6321 16.8826 53.7574 15.7574C54.8826 14.6321 56.4087 14 58 14Z"/><path class="sig-t sig-t2" d="M58 55H70.5C74.6109 55 78.5533 56.633 81.4602 59.5398C84.367 62.4467 86 66.3891 86 70.5C86 74.6109 84.367 78.5533 81.4602 81.4602C78.5533 84.367 74.6109 86 70.5 86H58C56.4087 86 54.8826 85.3679 53.7574 84.2426C52.6321 83.1174 52 81.5913 52 80V61C52 59.4087 52.6321 57.8826 53.7574 56.7574C54.8826 55.6321 56.4087 55 58 55Z"/><path class="sig-t sig-t3" d="M20 55H36C37.5913 55 39.1174 55.6321 40.2426 56.7574C41.3679 57.8826 42 59.4087 42 61V80C42 81.5913 41.3679 83.1174 40.2426 84.2426C39.1174 85.3679 37.5913 86 36 86H20C18.4087 86 16.8826 85.3679 15.7574 84.2426C14.6321 83.1174 14 81.5913 14 80V61C14 59.4087 14.6321 57.8826 15.7574 56.7574C16.8826 55.6321 18.4087 55 20 55Z"/><path class="sig-l sig-l1" d="M62.1314 37V34.78H65.7914C66.4447 34.78 66.9514 34.58 67.3114 34.18C67.6847 33.78 67.8714 33.3067 67.8714 32.76C67.8714 32.3867 67.7914 32.0467 67.6314 31.74C67.4714 31.4333 67.2314 31.1933 66.9114 31.02C66.6047 30.8333 66.2314 30.74 65.7914 30.74H62.1314V28.54H65.4914C66.0514 28.54 66.4981 28.4 66.8314 28.12C67.1781 27.84 67.3514 27.42 67.3514 26.86C67.3514 26.2867 67.1781 25.86 66.8314 25.58C66.4981 25.3 66.0514 25.16 65.4914 25.16H62.1314V22.94H65.8114C66.7447 22.94 67.5247 23.1133 68.1514 23.46C68.7914 23.7933 69.2714 24.24 69.5914 24.8C69.9114 25.3467 70.0714 25.9467 70.0714 26.6C70.0714 27.4 69.8247 28.0933 69.3314 28.68C68.8514 29.2533 68.1447 29.68 67.2114 29.96L67.3314 29.08C68.3714 29.3733 69.1714 29.86 69.7314 30.54C70.3047 31.2067 70.5914 32.0133 70.5914 32.96C70.5914 33.7067 70.4047 34.3867 70.0314 35C69.6714 35.6 69.1381 36.0867 68.4314 36.46C67.7381 36.82 66.8914 37 65.8914 37H62.1314ZM60.1314 37V22.94H62.8314V37H60.1314Z"/><path class="sig-l sig-l2" d="M67.1568 78.2C66.1568 78.2 65.2168 78.02 64.3368 77.66C63.4701 77.2867 62.7035 76.7667 62.0368 76.1C61.3835 75.4333 60.8701 74.6667 60.4968 73.8C60.1368 72.92 59.9568 71.9733 59.9568 70.96C59.9568 69.9333 60.1435 68.9867 60.5168 68.12C60.8901 67.24 61.4101 66.4733 62.0768 65.82C62.7435 65.1533 63.5235 64.64 64.4168 64.28C65.3101 63.9067 66.2768 63.72 67.3168 63.72C68.4768 63.72 69.5435 63.94 70.5168 64.38C71.4901 64.8067 72.2968 65.4133 72.9368 66.2L71.0968 68.04C70.6568 67.4667 70.1101 67.0267 69.4568 66.72C68.8035 66.4133 68.0835 66.26 67.2968 66.26C66.4035 66.26 65.6101 66.46 64.9168 66.86C64.2368 67.2467 63.7035 67.7933 63.3168 68.5C62.9301 69.1933 62.7368 70.0067 62.7368 70.94C62.7368 71.8733 62.9235 72.7 63.2968 73.42C63.6835 74.1267 64.2035 74.68 64.8568 75.08C65.5235 75.48 66.2835 75.68 67.1368 75.68C68.0168 75.68 68.7701 75.52 69.3968 75.2C70.0235 74.8667 70.5035 74.3867 70.8368 73.76C71.1701 73.12 71.3368 72.34 71.3368 71.42L73.1168 72.64L66.9768 72.58V70.22H74.1368V70.6C74.1368 72.28 73.8368 73.6867 73.2368 74.82C72.6368 75.94 71.8101 76.7867 70.7568 77.36C69.7168 77.92 68.5168 78.2 67.1568 78.2Z"/><path class="sig-l sig-l3" d="M27.8266 78.2C26.6933 78.2 25.72 78.0067 24.9066 77.62C24.1066 77.2333 23.38 76.6533 22.7266 75.88L24.5266 74.08C24.94 74.6267 25.42 75.0533 25.9666 75.36C26.5133 75.6533 27.18 75.8 27.9666 75.8C28.6733 75.8 29.2333 75.66 29.6466 75.38C30.0733 75.1 30.2866 74.7133 30.2866 74.22C30.2866 73.7933 30.1666 73.4467 29.9266 73.18C29.6866 72.9133 29.3666 72.6867 28.9666 72.5C28.58 72.3133 28.1466 72.1467 27.6666 72C27.2 71.84 26.7266 71.66 26.2466 71.46C25.78 71.26 25.3466 71.0133 24.9466 70.72C24.56 70.4133 24.2466 70.0267 24.0066 69.56C23.7666 69.08 23.6466 68.48 23.6466 67.76C23.6466 66.9067 23.8533 66.18 24.2666 65.58C24.68 64.98 25.2466 64.52 25.9666 64.2C26.6866 63.88 27.5 63.72 28.4066 63.72C29.3666 63.72 30.2333 63.9 31.0066 64.26C31.78 64.62 32.4133 65.0867 32.9066 65.66L31.1066 67.46C30.6933 67.0067 30.2666 66.6733 29.8266 66.46C29.4 66.2467 28.9133 66.14 28.3666 66.14C27.74 66.14 27.2466 66.26 26.8866 66.5C26.5266 66.74 26.3466 67.0867 26.3466 67.54C26.3466 67.9267 26.4666 68.24 26.7066 68.48C26.9466 68.72 27.26 68.9267 27.6466 69.1C28.0466 69.2733 28.48 69.44 28.9466 69.6C29.4266 69.76 29.9 69.94 30.3666 70.14C30.8466 70.34 31.28 70.6 31.6666 70.92C32.0666 71.24 32.3866 71.6533 32.6266 72.16C32.8666 72.6533 32.9866 73.2667 32.9866 74C32.9866 75.3067 32.5266 76.3333 31.6066 77.08C30.6866 77.8267 29.4266 78.2 27.8266 78.2Z"/><path class="sig-e sig-e1" d="M42 29.5H52"/><path class="sig-e sig-e2" d="M67 45V55"/><path class="sig-e sig-e3" d="M52 70.5H42"/><circle class="sig-p sig-p1" cx="42" cy="29.5" r="3.4"/><circle class="sig-p sig-p1" cx="52" cy="29.5" r="3.4"/><circle class="sig-p sig-p2" cx="67" cy="45" r="3.4"/><circle class="sig-p sig-p2" cx="67" cy="55" r="3.4"/><circle class="sig-p sig-p3" cx="52" cy="70.5" r="3.4"/><circle class="sig-p sig-p3" cx="42" cy="70.5" r="3.4"/></svg></div>
     </div>
   </div>
 </section>
