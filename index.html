@@ -165,6 +165,27 @@ main:focus{outline:none}
 .trust li{display:flex;align-items:center;gap:8px}
 .trust svg{width:18px;height:18px;color:var(--live)}
 @media (max-width:599px){.hero-actions .btn{width:100%}}
+/* Hero in the Business Grid Systems language: a dot grid with amber-tipped
+   routes on either side, and signals running along them (the logo's motion). */
+.hero::after{content:"";position:absolute;inset:0;z-index:-2;background-image:radial-gradient(circle,#1E2A44 0 1.6px,transparent 2.2px);background-size:48px 48px;background-position:center top;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 28%,transparent 30%,#000 80%);mask-image:radial-gradient(ellipse 70% 60% at 50% 28%,transparent 30%,#000 80%);pointer-events:none}
+.hero-grid{position:absolute;left:0;top:0;z-index:-1;width:100%;height:900px;pointer-events:none}
+.hero-grid polyline{fill:none;stroke:#2E3D60;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.hero-grid .hg-start{fill:var(--bg);stroke:#3E5080;stroke-width:2.4}
+.hero-grid .hg-end{fill:var(--amber);opacity:.9}
+.hero-grid .hg-pulse{fill:#FFE7B0;opacity:0}
+.hero .wrap>.chip .dot{width:20px;height:20px;border-radius:6px;background:url(/favicon.svg?v=4) center/cover}
+.dash-bar .dash-mark{width:18px;height:18px;flex:none}
+@media (max-width:899px){.hero-grid{opacity:.45}}
+@media (max-width:599px){.hero-grid{display:none}}
+.motion .hero-grid polyline{stroke-dasharray:1;stroke-dashoffset:1;animation:hg-draw 1.4s var(--ease) var(--d) forwards}
+.motion .hero-grid .hg-start{opacity:0;animation:hg-fade .4s ease var(--d) forwards}
+.motion .hero-grid .hg-end{opacity:0;transform-box:fill-box;transform-origin:center;animation:hg-pop .5s var(--ease) calc(var(--d) + 1.2s) forwards}
+.motion .hero-grid .hg-pulse{animation:hg-run 2.2s cubic-bezier(.65,0,.35,1) calc(var(--d) + 1.8s + var(--p)) infinite}
+@keyframes hg-draw{to{stroke-dashoffset:0}}
+@keyframes hg-fade{to{opacity:1}}
+@keyframes hg-pop{0%{opacity:0;transform:scale(.3)}70%{opacity:.9;transform:scale(1.15)}100%{opacity:.9;transform:scale(1)}}
+@keyframes hg-run{0%{offset-distance:0%;opacity:0}8%{opacity:1}55%{offset-distance:100%;opacity:1}62%,100%{offset-distance:100%;opacity:0}}
+
 
 /* Product dashboard (illustrative figures) */
 .dash{width:100%;margin-top:clamp(48px,6vw,72px);border:1px solid var(--line-strong);border-radius:var(--r-lg) var(--r-lg) 0 0;border-bottom:0;background:var(--raised);overflow:hidden;text-align:left;box-shadow:0 40px 120px -40px rgba(245,158,11,.35)}
@@ -420,7 +441,7 @@ textarea.inp{min-height:150px;resize:vertical;line-height:1.55}
 .motion .nav{animation:drop .5s var(--ease) backwards}
 .motion .hero::before{animation:glow-in 1.4s var(--ease) backwards,breathe 7s ease-in-out 1.4s infinite alternate}
 .motion .hero .chip{animation:rise .6s var(--ease) .1s backwards}
-.motion .hero .chip .dot{animation:ping 1.8s ease-out 1.6s 3}
+
 .motion .hero-title .line{animation:line-in .9s var(--ease) .18s backwards}
 .motion .hero-title .line+.line{animation-delay:.32s}
 .motion .hero-sub{animation:rise .7s var(--ease) .5s backwards}
@@ -508,6 +529,7 @@ textarea.inp{min-height:150px;resize:vertical;line-height:1.55}
 <main id="main" tabindex="-1">
 <!-- HERO -->
 <section class="hero" id="top">
+  <svg class="hero-grid" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false"><g style="--d:0.50s;--p:1.20s"><polyline points="1152,480 1248,480 1248,432 1392,432" pathLength="1"/><circle class="hg-start" cx="1152" cy="480" r="5"/><rect class="hg-end" x="1385" y="425" width="14" height="14" rx="3"/><circle class="hg-pulse" r="3.2" style="offset-path:path('M1152 480 L1248 480 L1248 432 L1392 432')"/></g><g style="--d:0.62s;--p:1.93s"><polyline points="1344,720 1344,816 1200,816 1200,768" pathLength="1"/><circle class="hg-start" cx="1344" cy="720" r="5"/><rect class="hg-end" x="1193" y="761" width="14" height="14" rx="3"/><circle class="hg-pulse" r="3.2" style="offset-path:path('M1344 720 L1344 816 L1200 816 L1200 768')"/></g><g style="--d:0.74s;--p:2.66s"><polyline points="288,624 288,768 384,768 384,720" pathLength="1"/><circle class="hg-start" cx="288" cy="624" r="5"/><rect class="hg-end" x="377" y="713" width="14" height="14" rx="3"/><circle class="hg-pulse" r="3.2" style="offset-path:path('M288 624 L288 768 L384 768 L384 720')"/></g><g style="--d:0.86s;--p:3.39s"><polyline points="192,480 192,384 240,384 240,240" pathLength="1"/><circle class="hg-start" cx="192" cy="480" r="5"/><rect class="hg-end" x="233" y="233" width="14" height="14" rx="3"/><circle class="hg-pulse" r="3.2" style="offset-path:path('M192 480 L192 384 L240 384 L240 240')"/></g><g style="--d:0.98s;--p:4.12s"><polyline points="0,288 0,384 48,384 48,240" pathLength="1"/><circle class="hg-start" cx="0" cy="288" r="5"/><rect class="hg-end" x="41" y="233" width="14" height="14" rx="3"/><circle class="hg-pulse" r="3.2" style="offset-path:path('M0 288 L0 384 L48 384 L48 240')"/></g><g style="--d:1.10s;--p:4.85s"><polyline points="1296,624 1248,624 1248,672 1344,672" pathLength="1"/><circle class="hg-start" cx="1296" cy="624" r="5"/><rect class="hg-end" x="1337" y="665" width="14" height="14" rx="3"/><circle class="hg-pulse" r="3.2" style="offset-path:path('M1296 624 L1248 624 L1248 672 L1344 672')"/></g><g style="--d:1.22s;--p:5.58s"><polyline points="1296,288 1296,432 1200,432 1200,384" pathLength="1"/><circle class="hg-start" cx="1296" cy="288" r="5"/><rect class="hg-end" x="1193" y="377" width="14" height="14" rx="3"/><circle class="hg-pulse" r="3.2" style="offset-path:path('M1296 288 L1296 432 L1200 432 L1200 384')"/></g><g style="--d:1.34s;--p:1.31s"><polyline points="48,672 96,672 96,768 144,768" pathLength="1"/><circle class="hg-start" cx="48" cy="672" r="5"/><rect class="hg-end" x="137" y="761" width="14" height="14" rx="3"/><circle class="hg-pulse" r="3.2" style="offset-path:path('M48 672 L96 672 L96 768 L144 768')"/></g><g style="--d:1.46s;--p:2.04s"><polyline points="1392,528 1392,576 1344,576 1344,528" pathLength="1"/><circle class="hg-start" cx="1392" cy="528" r="5"/><rect class="hg-end" x="1337" y="521" width="14" height="14" rx="3"/><circle class="hg-pulse" r="3.2" style="offset-path:path('M1392 528 L1392 576 L1344 576 L1344 528')"/></g><g style="--d:1.58s;--p:2.77s"><polyline points="1200,480 1200,384 1344,384 1344,432" pathLength="1"/><circle class="hg-start" cx="1200" cy="480" r="5"/><rect class="hg-end" x="1337" y="425" width="14" height="14" rx="3"/><circle class="hg-pulse" r="3.2" style="offset-path:path('M1200 480 L1200 384 L1344 384 L1344 432')"/></g><g style="--d:1.70s;--p:3.50s"><polyline points="96,528 192,528 192,480 240,480" pathLength="1"/><circle class="hg-start" cx="96" cy="528" r="5"/><rect class="hg-end" x="233" y="473" width="14" height="14" rx="3"/><circle class="hg-pulse" r="3.2" style="offset-path:path('M96 528 L192 528 L192 480 L240 480')"/></g><g style="--d:1.82s;--p:4.23s"><polyline points="144,768 144,624 0,624 0,720" pathLength="1"/><circle class="hg-start" cx="144" cy="768" r="5"/><rect class="hg-end" x="-7" y="713" width="14" height="14" rx="3"/><circle class="hg-pulse" r="3.2" style="offset-path:path('M144 768 L144 624 L0 624 L0 720')"/></g></svg>
   <div class="wrap">
     <!--cms:hero-->
     <p class="chip"><span class="dot"></span>Built in Kumasi · 5 platforms live in production</p>
@@ -523,7 +545,7 @@ textarea.inp{min-height:150px;resize:vertical;line-height:1.55}
     </ul>
     <!--/cms:hero-promises-->
     <div class="dash" aria-label="Example of the Business Grid Systems dashboard, with illustrative figures" role="img">
-      <div class="dash-bar" aria-hidden="true"><i></i><i></i><i></i>app.workflowsolutionsltd.com / Obuasi site</div>
+      <div class="dash-bar" aria-hidden="true"><i></i><i></i><i></i><svg class="dash-mark" viewBox="12 12 76 76"><use href="#bgs-mark"/></svg>Business Grid Systems · Obuasi site</div>
       <div class="dash-app" aria-hidden="true">
         <ul class="dash-side"><li class="on">Overview</li><li>WFS ERP</li><li>TSF Monitor</li><li>Fleet Manager</li><li>Sales Manager</li><li>MediStaff</li><li>Reports</li></ul>
         <div class="dash-main">
