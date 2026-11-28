@@ -121,6 +121,7 @@ export function validateContent(c) {
 
   const v = c.video || {}
   if (v.youtube_id && !isYouTubeId(v.youtube_id)) errors.push('YouTube video ID should be 11 characters — paste the video link and it is picked out for you')
+  if (v.file && !isSiteVideo(v.file)) errors.push('The hosted video must be a file in /assets/ ending in .mp4 or .webm')
   maxLen(v.duration, 'Video length', 8)
   maxLen(v.label, 'Video label', 40); need(v.title, 'Video heading', 80)
 
@@ -260,10 +261,13 @@ function videoHead(v, ind) {
   return out
 }
 
+// Only a video file served by the site itself may be played
+const isSiteVideo = f => /^\/assets\/[A-Za-z0-9._-]+\.(mp4|webm)$/.test(String(f || '').trim())
+
 // A YouTube video when one is set; otherwise the video file hosted with the site
 function video(v, ind) {
   const words = durationWords(v.duration)
-  const file = String(v.file || '').trim()
+  const file = isSiteVideo(v.file) ? String(v.file).trim() : ''
   const source = v.youtube_id || !file
     ? `data-yt="${esc(v.youtube_id || 'REPLACE_WITH_YOUTUBE_ID')}"`
     : `data-src="${esc(file)}"`
