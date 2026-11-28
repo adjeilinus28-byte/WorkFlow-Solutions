@@ -50,8 +50,12 @@ test('edits reach the page', () => {
   assert.match(out, /<span class="dot"><\/span>Coming soon<\/span><\/p>\n\s*<h3>WFS Guard<\/h3>/)
   assert.match(out, /<span class="plat-note">Launching 2027<\/span>/)
   assert.match(out, /id="faq-q-1">Will it carry our branding or yours\?/)
-  assert.match(out, /data-yt="dQw4w9WgXcQ"/)
-  assert.match(out, /overview video, 2 minutes 30 seconds"/)
+  assert.match(out, /data-yt="dQw4w9WgXcQ"/, 'a YouTube link wins over the hosted file')
+  assert.match(out, /Business Grid Systems video, 2 minutes 30 seconds"/)
+  // without a YouTube link the hosted announcement video plays
+  const hosted = renderHome(home, { ...c, video: { ...c.video, youtube_id: '' } }, defaults)
+  assert.match(hosted, /data-src="\/assets\/bgs-transition\.mp4"/)
+  assert.doesNotMatch(hosted, /data-yt=/)
   assert.match(out, /<!--cms:announcement--><div class="announce" role="region" aria-label="Announcement"><p>New: TSF Monitor 2.0 <a href="#products">See what changed<\/a><\/p><\/div><!--\/cms:announcement-->/)
   // Live platforms lead, coming-soon ones follow, a custom build comes last
   const grid = out.slice(out.indexOf('class="plat-grid"'), out.indexOf('<!--/cms:products-->'))

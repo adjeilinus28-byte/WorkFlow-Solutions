@@ -10,7 +10,7 @@ export default {
         amber: { DEFAULT: '#F59E0B', 600: '#D97706', 700: '#B45309', 50: '#FFFBEB', 100: '#FEF3C7' },
       },
       fontFamily: {
-        display: ['Syne', 'sans-serif'],
+        display: ['Outfit', 'sans-serif'],
         sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
       },
       boxShadow: {

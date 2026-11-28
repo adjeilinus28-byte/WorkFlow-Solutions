@@ -162,10 +162,11 @@
     ]
   },
   "video": {
-    "label": "See it working",
-    "title": "What we do, in 71 seconds.",
+    "label": "Our new name",
+    "title": "WorkFlow Solutions is now Business Grid Systems.",
     "youtube_id": "",
-    "duration": "1:00"
+    "file": "/assets/bgs-transition.mp4",
+    "duration": "0:50"
   },
   "pricing": {
     "title": "Quoted, not guessed.",

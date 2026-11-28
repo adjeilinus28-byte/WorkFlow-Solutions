@@ -139,7 +139,7 @@ function LeadPanel({ lead, canDelete, onClose, onChanged }) {
   }
 
   const name = `${lead.first_name} ${lead.last_name}`
-  const subject = encodeURIComponent(`Re: your message to WorkFlow Solutions${lead.inquiry_type ? ` (${lead.inquiry_type})` : ''}`)
+  const subject = encodeURIComponent(`Re: your message to Business Grid Systems${lead.inquiry_type ? ` (${lead.inquiry_type})` : ''}`)
   return (
     <div className="fixed inset-0 z-40 flex justify-end">
       <div className="absolute inset-0 animate-fade-in bg-slate-900/40" onClick={close} aria-hidden="true" />

@@ -4,7 +4,7 @@
 
 /* The admin follows the website: paper ground, ink text, amber only for the
    main action, square corners, surfaces told apart by tone rather than by
-   lines or shadows, one text face (DM Sans) with Syne for titles. */
+   lines or shadows, one text face (DM Sans) with Outfit for titles. */
 @layer base {
   html { -webkit-tap-highlight-color: transparent; }
   body { background: #F1F3F6; }

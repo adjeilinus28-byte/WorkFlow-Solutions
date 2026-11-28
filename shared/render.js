@@ -149,7 +149,7 @@ export function validateContent(c) {
 
 // ── Regions ────────────────────────────────────────────────
 //
-// The dark WorkFlow design (Figma: "WorkFlow Solutions — Website Redesign").
+// The dark Business Grid Systems design (formerly WorkFlow Solutions).
 // The only pictures are screenshots of the platforms, uploaded in the admin.
 
 // "Day free trial" → "day free trial", for a label that continues a sentence
@@ -260,13 +260,18 @@ function videoHead(v, ind) {
   return out
 }
 
+// A YouTube video when one is set; otherwise the video file hosted with the site
 function video(v, ind) {
   const words = durationWords(v.duration)
+  const file = String(v.file || '').trim()
+  const source = v.youtube_id || !file
+    ? `data-yt="${esc(v.youtube_id || 'REPLACE_WITH_YOUTUBE_ID')}"`
+    : `data-src="${esc(file)}"`
   return [
     `${ind}<button class="video-facade" id="video-facade"`,
-    `${ind}        data-yt="${esc(v.youtube_id || 'REPLACE_WITH_YOUTUBE_ID')}"`,
-    `${ind}        style="background-image:url('/video-poster.jpg')"`,
-    `${ind}        aria-label="Play the WorkFlow Solutions overview video${words ? `, ${words}` : ''}">`,
+    `${ind}        ${source}`,
+    `${ind}        style="background-image:url('/video-poster.jpg?v=2')"`,
+    `${ind}        aria-label="Play the Business Grid Systems video${words ? `, ${words}` : ''}">`,
     `${ind}  <span class="play-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>`,
     `${ind}  <span class="video-meta">${v.duration ? `${esc(v.duration)}, sound on` : 'Sound on'}</span>`,
     `${ind}</button>`,
