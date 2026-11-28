@@ -63,7 +63,8 @@ test('edits reach the page', () => {
   assert.ok(grid.indexOf('Something built for you') > grid.indexOf('WFS Guard'), 'the custom build comes last')
   // No screenshot yet: the amber field with the platform's name, and no stock photos anywhere
   assert.match(grid, /<article class="plat rv">\s*<div class="plat-pic plat-pic-amber"><span class="plat-word" aria-hidden="true">[^<]+<\/span><\/div>[\s\S]*?<h3>WFS ERP Cloud<\/h3>/)
-  assert.doesNotMatch(out, /\/assets\/|class="credits"/)
+  // (the site's own Business Grid Systems videos live in /assets/ too, and are allowed)
+  assert.doesNotMatch(out, /\/assets\/(?!bgs-)|class="credits"/)
 })
 
 test('contact details change everywhere, including structured data and the other pages', () => {
