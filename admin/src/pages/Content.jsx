@@ -330,7 +330,7 @@ function ContactEditor({ draft }) {
       <Card title="Contact details" sub="Changed everywhere they appear: the contact section, footer, WhatsApp button, privacy and terms pages, and search engines’ business details." section="contact" draft={draft}>
         <div className="grid gap-4 sm:grid-cols-2">
           <Text label="Email" type="email" value={c.email} onChange={email => setC({ email: email.trim() })} />
-          <Text label="WhatsApp number" type="tel" value={c.whatsapp} onChange={whatsapp => setC({ whatsapp })} placeholder="+233 27 414 5249…"
+          <Text label="WhatsApp number" type="tel" value={c.whatsapp} onChange={whatsapp => setC({ whatsapp })} placeholder="+233 50 467 5794…"
             help="With the country code, as you’d like it shown." />
           <Text label="Where you’re based" value={c.location} max={60} onChange={location => setC({ location })} />
           <Text label="Response time" value={c.response_time} max={60} onChange={response_time => setC({ response_time })} />

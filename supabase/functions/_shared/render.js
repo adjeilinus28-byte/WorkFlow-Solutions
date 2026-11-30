@@ -41,7 +41,7 @@ export function isLink(v) {
 const link = v => { if (!isLink(v)) throw new Error(`Not a valid link: ${v}`); return esc(v) }
 
 export const phoneDigits = v => String(v || '').replace(/\D/g, '')
-// JSON-LD writes the phone with hyphens: +233-27-414-5249
+// JSON-LD writes the phone with hyphens: +233-50-467-5794
 const phoneLd = v => String(v || '').trim().replace(/\s+/g, '-')
 
 // A screenshot uploaded from the admin: a public file in the project's
@@ -142,7 +142,7 @@ export function validateContent(c) {
 
   const ct = c.contact || {}
   if (!isEmail(ct.email)) errors.push('Contact email isn\'t a valid email address')
-  if (!isPhone(ct.whatsapp)) errors.push('WhatsApp number should look like +233 27 414 5249')
+  if (!isPhone(ct.whatsapp)) errors.push('WhatsApp number should look like +233 50 467 5794')
   maxLen(ct.location, 'Location', 60); maxLen(ct.response_time, 'Response time', 60)
   maxLen(ct.footer_about, 'Footer description', 240)
   return errors

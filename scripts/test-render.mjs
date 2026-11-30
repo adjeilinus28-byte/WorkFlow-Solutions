@@ -72,12 +72,12 @@ test('contact details change everywhere, including structured data and the other
   c.contact.email = 'sales.info@workflowsolutionsltd.com'; c.contact.whatsapp = '+233 20 111 2222'
   const out = renderHome(home, c, defaults)
   assert.doesNotMatch(out, /(?<!sales\.)info@workflowsolutionsltd\.com/)
-  assert.doesNotMatch(out, /274145249|414 5249|414-5249/)
+  assert.doesNotMatch(out, /504675794|467 5794|467-5794/)
   assert.match(out, /"telephone": "\+233-20-111-2222"/)
   assert.match(out, /wa\.me\/233201112222/)
   assert.equal((out.match(/sales\.info@workflowsolutionsltd\.com/g) || []).length, (home.match(/info@workflowsolutionsltd\.com/g) || []).length)
   const privacy = renderPage(read('privacy.html'), c, defaults)
-  assert.match(privacy, /sales\.info@workflowsolutionsltd\.com/); assert.doesNotMatch(privacy, /414 5249/)
+  assert.match(privacy, /sales\.info@workflowsolutionsltd\.com/); assert.doesNotMatch(privacy, /467 5794/)
 })
 
 test('text is escaped, so content cannot inject markup', () => {
